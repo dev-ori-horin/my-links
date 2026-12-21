@@ -1,0 +1,16 @@
+{
+  "name": "my-links",
+  "version": "1.0.0",
+  "description": "a lab project",
+  "license": "ISC",
+  "author": "dev-ori-horin",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.8"
+  }
+}
