@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>הקישורים שלי</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="header-text">
+        <h1>
+          הקישורים שלי
+          <span class="badge">נתוני דמה</span>
+        </h1>
+        <p class="tagline">כל מה שחשוב במקום אחד</p>
+      </div>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">מצב כהה</button>
+    </header>
+
+    <section class="controls" aria-label="חיפוש וסינון">
+      <label class="visually-hidden" for="search">חיפוש קישורים</label>
+      <input id="search" class="search" type="search" placeholder="חיפוש לפי כותרת או תיאור" autocomplete="off">
+      <div id="filters" class="filters" role="group" aria-label="קטגוריות"></div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <ul id="links" class="links"></ul>
+
+    <footer class="footer">
+      <p>הקישורים הם נתוני דמה. החליפו אותם בקישורים שלכם.</p>
+    </footer>
+  </main>
+</body>
+</html>
