@@ -66,19 +66,19 @@ export const mockLinks = [
 
   // אישי
   {
-    title: "הפרופיל שלי ב-LinkedIn",
+    title: "האתר הראשון שלי",
     url: "https://dev-ori-horin.github.io/my-first-site/",
     category: "אישי",
     description: "קורות חיים וקשרים מקצועיים.",
   },
   {
-    title: "הבלוג שלי",
+    title: "הפרופיל שלי ב-GitHub",
     url: "https://github.com/dev-ori-horin",
     category: "אישי",
     description: "רשומות על מה שאני לומד ובונה.",
   },
   {
-    title: "צרו איתי קשר",
+    title: "קוד המקור של דף הקישורים",
     url: "https://github.com/dev-ori-horin/my-links",
     category: "אישי",
     description: "הדרך הכי מהירה להגיע אליי.",
