@@ -91,7 +91,29 @@ function makeCopyButton(link) {
 
 /* ---------- render ---------- */
 
-function makeCard(link) {
+/* Fill `el` with `text`, wrapping every case-insensitive match of `query` in <mark>. */
+function setHighlighted(el, text, query) {
+  el.textContent = "";
+  if (!query) {
+    el.textContent = text;
+    return;
+  }
+  const lowerText = text.toLowerCase();
+  const lowerQuery = query.toLowerCase();
+  let pos = 0;
+  let hit = lowerText.indexOf(lowerQuery, pos);
+  while (hit !== -1) {
+    if (hit > pos) el.append(text.slice(pos, hit));
+    const mark = document.createElement("mark");
+    mark.textContent = text.slice(hit, hit + query.length);
+    el.append(mark);
+    pos = hit + query.length;
+    hit = lowerText.indexOf(lowerQuery, pos);
+  }
+  if (pos < text.length) el.append(text.slice(pos));
+}
+
+function makeCard(link, query) {
   const li = document.createElement("li");
 
   const card = document.createElement("div");
@@ -110,7 +132,7 @@ function makeCard(link) {
   const anchor = document.createElement("a");
   anchor.className = "link-title";
   anchor.href = link.url;
-  anchor.textContent = link.title;
+  setHighlighted(anchor, link.title, query);
   if (!link.url.startsWith("mailto:")) {
     anchor.target = "_blank";
     anchor.rel = "noopener noreferrer";
@@ -121,7 +143,7 @@ function makeCard(link) {
 
   const desc = document.createElement("p");
   desc.className = "card-desc";
-  desc.textContent = link.description;
+  setHighlighted(desc, link.description, query);
 
   body.append(category, title, desc);
   top.append(body, makeCopyButton(link));
@@ -150,7 +172,8 @@ function visibleLinks() {
 
 function renderList() {
   const links = visibleLinks();
-  listEl.replaceChildren(...links.map(makeCard));
+  const query = state.query.trim();
+  listEl.replaceChildren(...links.map((link) => makeCard(link, query)));
   statusEl.textContent = links.length ? `${links.length} קישורים` : "לא נמצאו קישורים";
 }
 

@@ -5,6 +5,8 @@
   --text: #1a1d29;
   --muted: #5b6275;
   --border: #dde1ec;
+  --mark-bg: #fde68a;
+  --mark-text: #1a1d29;
   color-scheme: light;
 }
 
@@ -16,6 +18,8 @@
     --text: #eceef7;
     --muted: #a3aac2;
     --border: #2a3050;
+    --mark-bg: #facc15;
+    --mark-text: #14161f;
     color-scheme: dark;
   }
 }
@@ -27,7 +31,16 @@
   --text: #eceef7;
   --muted: #a3aac2;
   --border: #2a3050;
+  --mark-bg: #facc15;
+  --mark-text: #14161f;
   color-scheme: dark;
+}
+
+mark {
+  background: var(--mark-bg);
+  color: var(--mark-text);
+  border-radius: 2px;
+  padding-inline: 1px;
 }
 
 *, *::before, *::after {
